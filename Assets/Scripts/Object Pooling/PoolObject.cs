@@ -8,9 +8,8 @@ public class PoolObject : MonoBehaviour
     bool returned;
     float spawnedTime;
 
-    private void Start()
+    private void OnEnable()
     {
-        Debug.Log(spawner.itemLifetime);
         landed = false;
         returned = false;
         spawnedTime = Time.time;
@@ -22,7 +21,6 @@ public class PoolObject : MonoBehaviour
         {
             ReturnToPool();
         }
-
     }
 
     void ReturnToPool()
