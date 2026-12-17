@@ -14,14 +14,16 @@ public class MarketHUD : MonoBehaviour
     public List<Rigidbody> landed;
     void Awake()
     {
-        bodies = FindObjectsByType<Rigidbody>(FindObjectsSortMode.None);
+        Rigidbody bodies = FindObjectsByType<Rigidbody>(FindObjectsSortMode.None);
 
         // Make a list of the ones that are on (or near) the ground
-        landed = bodies.Where(b => b.transform.position.y < 1f).ToList();
     }
     void Update()
     {
-        
+
+
+
+        landed = bodies.Where(b => b.transform.position.y < 1f).ToList();
 
         // Build the text
         string info = "Market items: " + bodies.Length +
