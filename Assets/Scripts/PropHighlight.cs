@@ -7,18 +7,21 @@ public class PropHighlight : MonoBehaviour
     public float highlightRange = 15f;                  // how close the camera has to be
     public Color nearColour = new Color(1f, 0.85f, 0.6f);
     public Color farColour = Color.white;
-
+    public GameObject cam;
+    public Renderer rend;
     public string status;                               // a description, shown in the Inspector
+    void Awake()
+    {
+        cam = GameObject.FindWithTag("MainCamera");
+        rend = GetComponent<Renderer>();
+        if (cam == null || rend == null)
+        {
+            enabled = false;
+        }
 
+    }
     void Update()
     {
-        // Find the camera
-        GameObject cam = GameObject.FindWithTag("MainCamera");
-        if (cam == null) return;
-
-        // Get this prop's renderer
-        Renderer rend = GetComponent<Renderer>();
-        if (rend == null) return;
 
         // How far away is the camera?
         float distance = Vector3.Distance(transform.position, cam.transform.position);
