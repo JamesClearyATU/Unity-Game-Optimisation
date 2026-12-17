@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 // A mini-map: a second camera looking straight down from above the player,
@@ -7,7 +8,7 @@ using UnityEngine.UI;
 public class MinimapCamera : MonoBehaviour
 {
     public RawImage minimapImage;           // where to show the map (optional)
-    public int resolution = 2048;           // size of the map texture in pixels
+    public int resolution = 256;           // size of the map texture in pixels
     public float height = 120f;             // how high above the player the map camera sits
 
     Camera mapCamera;
@@ -20,6 +21,7 @@ public class MinimapCamera : MonoBehaviour
         // Make a second camera looking straight down
         GameObject go = new GameObject("Minimap Camera");
         mapCamera = go.AddComponent<Camera>();
+        mapCamera.GetUniversalAdditionalCameraData().renderShadows = false;
         mapCamera.targetTexture = texture;
         mapCamera.farClipPlane = 10000f;
         go.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
