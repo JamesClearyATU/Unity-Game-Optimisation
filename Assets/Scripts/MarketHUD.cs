@@ -10,21 +10,21 @@ public class MarketHUD : MonoBehaviour
 {
     public TMP_Text infoText;
     public bool logToConsole = true;      // also write the info to the Console
-    public Rigidbody[] bodies;
-    public List<Rigidbody> landed;
-    void Awake()
+
+    MarketSpawner spawner;
+
+    private void Awake()
     {
+        spawner = FindAnyObjectByType<MarketSpawner>();
     }
+
     void Update()
     {
-        bodies = FindObjectsByType<Rigidbody>(FindObjectsSortMode.None);
-
-        // Make a list of the ones that are on (or near) the ground
-        landed = bodies.Where(b => b.transform.position.y < 1f).ToList();
+        if (spawner == null) return;
 
         // Build the text
-        string info = "Market items: " + bodies.Length +
-                      "\nOn the ground: " + landed.Count +
+        string info = "Market items: " + spawner.itemAmount +
+                      "\nOn the ground: " + spawner.itemLanded +
                       "\nTime: " + Time.time.ToString("F1") + " s";
 
         if (infoText != null) infoText.text = info;
