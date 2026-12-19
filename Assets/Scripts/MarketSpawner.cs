@@ -36,6 +36,12 @@ public class MarketSpawner : MonoBehaviour
                 if (poolObj == null) poolObj = item.AddComponent<PoolObject>();
                 if (item.GetComponent<Rigidbody>() == null) item.AddComponent<Rigidbody>();
                 poolObj.spawner = this;
+                foreach (Renderer rend in item.GetComponentsInChildren<Renderer>(true))
+                {
+                    rend.gameObject.layer = LayerMask.NameToLayer("FallingProps");
+                }
+                
+
                 return item;
 
             },
@@ -64,6 +70,7 @@ public class MarketSpawner : MonoBehaviour
             Vector2 offset = Random.insideUnitCircle * spawnRadius;
             Vector3 position = transform.position + new Vector3(offset.x, dropHeight, offset.y);
             item.transform.SetPositionAndRotation(position, Random.rotation);
+
         }
     }
 }
