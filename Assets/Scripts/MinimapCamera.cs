@@ -24,7 +24,7 @@ public class MinimapCamera : MonoBehaviour
         mapCamera.GetUniversalAdditionalCameraData().renderShadows = false;
         mapCamera.cullingMask = ~LayerMask.GetMask("FallingProps");
         mapCamera.targetTexture = texture;
-        mapCamera.farClipPlane = 10000f;
+        mapCamera.farClipPlane = 500f;
         go.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
 
         if (minimapImage != null) minimapImage.texture = texture;
