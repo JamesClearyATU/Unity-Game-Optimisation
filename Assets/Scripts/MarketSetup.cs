@@ -18,6 +18,8 @@ public class MarketSetup : MonoBehaviour
 
         foreach (Renderer rend in renderers)
         {
+            // Skip the ground
+            if (rend.gameObject == gameObject) continue;
             // Give each material on this renderer its own colour tint
             Material[] mats = rend.sharedMaterials;
 
