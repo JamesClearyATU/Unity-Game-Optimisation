@@ -28,6 +28,7 @@ public class FirstPersonController : MonoBehaviour
     [Header("Looking")]
     public float mouseSensitivity = 0.15f;     // how fast the view turns
     public float maxLookAngle = 85f;           // how far up or down you can look
+    [SerializeField] private Camera playerCam; // The player camera - DAL
 
     CharacterController controller;            // cached once in Awake
     float verticalVelocity;                    // current up/down speed (for jumping and falling)
@@ -41,6 +42,9 @@ public class FirstPersonController : MonoBehaviour
     void Start()
     {
         LockCursor(true);
+
+        playerCam.farClipPlane = 30f; // Sets the farthest distance a player can see to 30f; objects beyond this point are not rendered - DAL
+        Debug.Log("Current Far Clip Plane: " +  playerCam.farClipPlane);
     }
 
     void Update()
