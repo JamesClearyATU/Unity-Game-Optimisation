@@ -43,7 +43,7 @@ public class FirstPersonController : MonoBehaviour
     {
         LockCursor(true);
 
-        playerCam.farClipPlane = 30f; // Sets the farthest distance a player can see to 30f; objects beyond this point are not rendered - DAL
+        playerCam.farClipPlane = 100f; // Sets the farthest distance a player can see to 30f; objects beyond this point are not rendered - DAL
         Debug.Log("Current Far Clip Plane: " +  playerCam.farClipPlane);
     }
 
