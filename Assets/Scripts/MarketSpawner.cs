@@ -33,7 +33,10 @@ public class MarketSpawner : MonoBehaviour
 
             // Create the item
             GameObject item = Instantiate(prefab, position, Random.rotation);
-
+            foreach (Renderer rend in item.GetComponentsInChildren<Renderer>(true))
+            {
+                rend.gameObject.layer = LayerMask.NameToLayer("FallingProps");
+            }
             // Make sure it falls
             Rigidbody body = item.GetComponent<Rigidbody>();
             if (body == null) body = item.AddComponent<Rigidbody>();
