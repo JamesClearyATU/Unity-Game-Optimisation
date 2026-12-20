@@ -1,3 +1,11 @@
 Added so far:
+- Git tag
+- optimised draw calls
+- mini map resolution reduced
 - Occlusion Culling
+- Object Pooling
+- Rendering
 - FarClipPlane 
+- Baked Lighting
+- Updated shadow settings
+- Updated Geometry settings
